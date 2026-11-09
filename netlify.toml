@@ -1,6 +1,6 @@
 [build]
-  base = "frontend"
-  command = "npm run build"
+  base = "."
+  command = "npm ci --include=dev && npm run build"
   publish = "dist"
 
 # Proxy de API: reemplaza el host por el dominio real del Worker.

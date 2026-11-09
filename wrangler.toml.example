@@ -1,0 +1,16 @@
+name = "nfc-reviews-api"
+main = "index.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "database-binding"
+database_name = "REEMPLAZAR_CON_NOMBRE_D1"
+database_id = "REEMPLAZAR_CON_ID_D1"
+migrations_dir = "migrations"
+
+# ADMIN_ORIGIN se configura como variable de entorno no secreta:
+# https://TU-SITIO.netlify.app
+# ADMIN_PASSWORD se configura como secreto, nunca dentro de este archivo.
+
+[vars]
+ADMIN_ORIGIN = "https://TU-SITIO-ADMIN.netlify.app"

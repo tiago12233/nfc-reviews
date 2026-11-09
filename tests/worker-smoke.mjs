@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import worker from '../worker/index.js';
+let scans=0;
+const card={id:1,code:'001',business:'Bombolato',google_url:'https://search.google.com/local/writereview?placeid=example',active:1,logo_url:'',page_title:'¿Nos dejas una reseña?',page_message:'Déjanos tu reseña.'};
+const d1={prepare(sql){return {args:[],bind(...args){this.args=args;return this;},async first(){if(sql.includes('FROM cards WHERE code=?'))return card;if(sql.includes('FROM admin_sessions'))return null;if(sql.includes('COUNT(*) n FROM admin_login_attempts'))return {n:0};return null;},async all(){return {results:[]};},async run(){if(sql.includes('INSERT INTO scans'))scans++;return {success:true,meta:{changes:1}};}};},async batch(){return [];}};
+const env={'database-binding':d1};
+const health=await worker.fetch(new Request('https://worker.example/health'),env);assert.equal(health.status,200);
+const nfc=await worker.fetch(new Request('https://worker.example/r/001'),env);assert.equal(nfc.status,200);assert.match(await nfc.text(),/Bombolato/);assert.equal(scans,1);
+const test=await worker.fetch(new Request('https://worker.example/test'),env);assert.equal(test.status,404);
+const protectedApi=await worker.fetch(new Request('https://worker.example/api/clients'),env);assert.equal(protectedApi.status,401);
+const missing=await worker.fetch(new Request('https://worker.example/api/not-real'),env);assert.equal(missing.status,401);
+console.log('OK: health, ruta NFC pública, registro de escaneo, /test cerrado y API administrativa protegida.');

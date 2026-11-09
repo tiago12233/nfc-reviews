@@ -1,0 +1,8 @@
+name,sql
+_cf_KV,"CREATE TABLE _cf_KV (
+        key TEXT PRIMARY KEY,
+        value BLOB
+      ) WITHOUT ROWID"
+cards,"CREATE TABLE cards (   id INTEGER PRIMARY KEY AUTOINCREMENT,   code TEXT UNIQUE NOT NULL,   business TEXT NOT NULL,   google_url TEXT NOT NULL,   active INTEGER NOT NULL DEFAULT 1 , logo_url TEXT, page_title TEXT, page_message TEXT)"
+scans,"CREATE TABLE scans (   id INTEGER PRIMARY KEY AUTOINCREMENT,   card_id INTEGER NOT NULL,   scanned_at TEXT NOT NULL )"
+sqlite_sequence,"CREATE TABLE sqlite_sequence(name,seq)"
